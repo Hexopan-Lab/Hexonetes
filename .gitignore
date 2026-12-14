@@ -1,0 +1,53 @@
+# SwiftPM / Xcode build output
+.build/
+build/
+.swiftpm/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+*.xcuserstate
+Support/Info.generated.plist
+
+# App bundles and archives
+*.app
+*.dSYM/
+*.dSYM.zip
+*.xcarchive
+*.ipa
+*.pkg
+*.dmg
+
+# Local runtime data and secrets (the app keeps these in ~/Library/Application Support)
+hexonetes.db
+hexonetes.db-*
+secret.key
+*.kubeconfig
+*.kubeconfig.yaml
+kubeconfig*.yaml
+*.p12
+*.pem
+*.key
+.env
+.env.*
+
+# Terraform / OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Ansible
+*.retry
+roles/*/
+collections/ansible_collections/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+*.log

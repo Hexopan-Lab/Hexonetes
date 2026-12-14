@@ -1,0 +1,47 @@
+name: Hexonetes
+options:
+  bundleIdPrefix: com.hexopan-lab
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  Yams:
+    url: https://github.com/jpsim/Yams.git
+    from: 6.2.0
+targets:
+  HexoKit:
+    type: framework
+    platform: macOS
+    sources: [Sources/HexoKit]
+    dependencies:
+      - package: Yams
+  HexoArt:
+    type: framework
+    platform: macOS
+    sources: [Sources/HexoArt]
+  Hexonetes:
+    type: application
+    platform: macOS
+    sources: [Sources/Hexonetes]
+    info:
+      path: Support/Info.generated.plist
+      properties:
+        CFBundleDisplayName: Hexonetes
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSMinimumSystemVersion: "14.0"
+        NSAppleEventsUsageDescription: Hexonetes opens kubectl, helm and container shells in Terminal.
+        HXDefaultIconStyle: graphite
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hexopan-lab.hexonetes
+        ARCHS: arm64
+        SWIFT_VERSION: "6.0"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: HexoKit
+      - target: HexoArt
+      - package: Yams
