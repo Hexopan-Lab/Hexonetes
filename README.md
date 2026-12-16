@@ -404,6 +404,10 @@ Data lives in `~/Library/Application Support/Hexonetes`. Set `HEXONETES_DATA_DIR
 - **Helm dry run fails with "ensure CRDs are installed first":** the chart ships its own CRDs (for example the GPU Operator). A real install works.
 - **Bundle signature invalid after picking an icon:** custom bundle icons add Finder metadata to the `.app`. Re-run `scripts/build-app.sh`, or pick the default icon to remove it.
 
+## Sponsor
+
+If Hexonetes is useful to you, you can [sponsor its development on GitHub](https://github.com/sponsors/abedinia).
+
 ---
 
 © 2026 Hexopan Lab
